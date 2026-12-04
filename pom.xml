@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>id.autograder</groupId>
-    <artifactId>autograder</artifactId>
+    <artifactId>autograder-parent</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
@@ -13,12 +13,16 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
-    <dependencies>
+    <packaging>pom</packaging>
+    <modules>
+        <module>autograder-core</module>
+        <module>autograder-cli</module>
+        <module>autograder-ui</module>
+        <module>autograder-web</module>
+    </modules>
+
+    <dependencyManagement><dependencies>
         <dependency><groupId>com.github.javaparser</groupId><artifactId>javaparser-core</artifactId><version>3.26.2</version></dependency>
         <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.10.2</version><scope>test</scope></dependency>
-    </dependencies>
-    <build><plugins>
-        <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.2.5</version></plugin>
-        <plugin><groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.3.0</version><configuration><mainClass>id.autograder.App</mainClass></configuration></plugin>
-    </plugins></build>
+    </dependencies></dependencyManagement>
 </project>
